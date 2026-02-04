@@ -1,0 +1,136 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ethan 的個人番茄鐘</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-title">ethan 的個人番茄鐘</span>
+          <span class="brand-glow" aria-hidden="true">ethan 的個人番茄鐘</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn ghost" id="quickStart">開始</button>
+          <button class="btn ghost" id="quickPause">暫停</button>
+          <button class="btn ghost" id="quickSwitch">切換模式</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="hero-kicker">讓專注更有節奏</p>
+            <h1 class="hero-title" aria-label="懂時間，時間才會懂你">
+              <span class="hero-title-line">
+                <span class="tone tone-a">懂時間</span>
+                <span class="tone tone-b">，時間才會懂你</span>
+              </span>
+            </h1>
+            <p class="hero-sub">用你自己的節奏，安排每一次專注。</p>
+          </div>
+          <div class="hero-card">
+            <div class="timer">
+              <div class="timer-mode">
+                <span class="mode-pill" id="modeLabel">工作</span>
+                <button class="btn small" id="modeToggle">切換模式</button>
+              </div>
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-controls">
+                <button class="btn primary" id="startBtn">開始</button>
+                <button class="btn" id="pauseBtn">暫停</button>
+                <button class="btn ghost" id="resetBtn">重置</button>
+              </div>
+              <div class="timer-inputs">
+                <label class="input-group">
+                  <span>工作分鐘</span>
+                  <input type="number" min="1" max="180" id="workMinutes" />
+                </label>
+                <label class="input-group">
+                  <span>休息分鐘</span>
+                  <input type="number" min="1" max="60" id="breakMinutes" />
+                </label>
+              </div>
+              <p class="timer-hint" id="timerHint">正在等待開始。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tasks">
+          <div class="section-head">
+            <div>
+              <h2>工作清單</h2>
+              <p>把想做的事分成小塊，專注更輕鬆。</p>
+            </div>
+            <div class="filter">
+              <label for="categoryFilter">分類篩選</label>
+              <select id="categoryFilter"></select>
+            </div>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="任務標題"
+              required
+            />
+            <input
+              type="text"
+              id="taskCategory"
+              placeholder="分類 (例如：專案/讀書)"
+            />
+            <button class="btn primary" type="submit">新增任務</button>
+          </form>
+
+          <ul class="task-list" id="taskList"></ul>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <p class="footer-title">自訂節奏，自訂生活。</p>
+            <p class="footer-sub">
+              今天也一起完成一顆番茄。
+              <span class="footer-date" id="footerDate">© 2026 Ethan · 2026-02-04</span>
+            </p>
+          </div>
+          <div class="footer-meta">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              工作 25 / 休息 5
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 12h4l2-6 6 12 2-6h4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              專注與呼吸
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
